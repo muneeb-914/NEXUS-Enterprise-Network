@@ -1,0 +1,29 @@
+vyos@ISP-Router:~$ show configuration commands
+set interfaces ethernet eth0 address '10.0.0.5/30'
+set interfaces ethernet eth0 offload gro
+set interfaces ethernet eth1 address '198.51.100.1/24'
+set interfaces ethernet eth1 offload gro
+set interfaces ethernet eth2 offload gro
+set interfaces loopback lo
+set service ntp allow-client address '127.0.0.0/8'
+set service ntp allow-client address '169.254.0.0/16'
+set service ntp allow-client address '10.0.0.0/8'
+set service ntp allow-client address '172.16.0.0/12'
+set service ntp allow-client address '192.168.0.0/16'
+set service ntp allow-client address '::1/128'
+set service ntp allow-client address 'fe80::/10'
+set service ntp allow-client address 'fc00::/7'
+set service ntp server time1.vyos.net
+set service ntp server time2.vyos.net
+set service ntp server time3.vyos.net
+set system config-management commit-revisions '100'
+set system console device ttyS0 speed '115200'
+set system host-name 'ISP-Router'
+set system login operator-group default command-policy allow '*'
+set system login user vyos authentication encrypted-password '$6$rounds=656000$ssWojVe18WKRuQ2l$LUKNteL1AhhG7fOuayDm4SJFdKoxpQ05W5DSGl5Gd1qkhTGt4xR7e7TbttjyBqPDK2/QknBtagCGwtlBpvKtz1'
+set system login user vyos authentication plaintext-password ''
+set system option reboot-on-upgrade-failure '5'
+set system syslog local facility all level 'info'
+set system syslog local facility local7 level 'debug'
+vyos@ISP-Router:~$
+vyos@ISP-Router:~$

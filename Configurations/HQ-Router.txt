@@ -1,0 +1,67 @@
+vyos@HQ-Router:~$ show configuration commands
+set firewall ipv4 forward filter default-action 'accept'
+set firewall ipv4 forward filter rule 10 action 'drop'
+set firewall ipv4 forward filter rule 10 description 'Block Guest access to servers'
+set firewall ipv4 forward filter rule 10 destination address '192.168.20.0/24'
+set firewall ipv4 forward filter rule 10 source address '192.168.30.0/24'
+set interfaces ethernet eth0 address '10.0.0.6/30'
+set interfaces ethernet eth0 offload gro
+set interfaces ethernet eth1 offload gro
+set interfaces ethernet eth1 vif 10 address '192.168.10.1/24'
+set interfaces ethernet eth1 vif 20 address '192.168.20.1/24'
+set interfaces ethernet eth1 vif 30 address '192.168.30.1/24'
+set interfaces ethernet eth2 address '10.0.0.1/30'
+set interfaces ethernet eth2 offload gro
+set interfaces loopback lo
+set nat source rule 100 outbound-interface name 'eth0'
+set nat source rule 100 source address '192.168.10.0/24'
+set nat source rule 100 translation address 'masquerade'
+set nat source rule 110 outbound-interface name 'eth0'
+set nat source rule 110 source address '192.168.20.0/24'
+set nat source rule 110 translation address 'masquerade'
+set nat source rule 120 outbound-interface name 'eth0'
+set nat source rule 120 source address '192.168.30.0/24'
+set nat source rule 120 translation address 'masquerade'
+set nat source rule 130 outbound-interface name 'eth0'
+set nat source rule 130 source address '192.168.110.0/24'
+set nat source rule 130 translation address 'masquerade'
+set protocols ospf area 0 network '10.0.0.0/30'
+set protocols ospf area 0 network '192.168.10.0/24'
+set protocols ospf area 0 network '192.168.20.0/24'
+set protocols ospf area 0 network '192.168.30.0/24'
+set protocols ospf default-information originate always
+set protocols ospf interface eth2 passive disable
+set protocols ospf parameters router-id '1.1.1.1'
+set protocols ospf passive-interface 'default'
+set protocols static route 0.0.0.0/0 next-hop 10.0.0.5
+set service dhcp-server shared-network-name GUEST subnet 192.168.30.0/24 option default-router '192.168.30.1'
+set service dhcp-server shared-network-name GUEST subnet 192.168.30.0/24 option name-server '1.1.1.1'
+set service dhcp-server shared-network-name GUEST subnet 192.168.30.0/24 range 0 start '192.168.30.100'
+set service dhcp-server shared-network-name GUEST subnet 192.168.30.0/24 range 0 stop '192.168.30.200'
+set service dhcp-server shared-network-name GUEST subnet 192.168.30.0/24 subnet-id '30'
+set service dhcp-server shared-network-name STAFF subnet 192.168.10.0/24 option default-router '192.168.10.1'
+set service dhcp-server shared-network-name STAFF subnet 192.168.10.0/24 option name-server '1.1.1.1'
+set service dhcp-server shared-network-name STAFF subnet 192.168.10.0/24 range 0 start '192.168.10.100'
+set service dhcp-server shared-network-name STAFF subnet 192.168.10.0/24 range 0 stop '192.168.10.200'
+set service dhcp-server shared-network-name STAFF subnet 192.168.10.0/24 subnet-id '10'
+set service ntp allow-client address '127.0.0.0/8'
+set service ntp allow-client address '169.254.0.0/16'
+set service ntp allow-client address '10.0.0.0/8'
+set service ntp allow-client address '172.16.0.0/12'
+set service ntp allow-client address '192.168.0.0/16'
+set service ntp allow-client address '::1/128'
+set service ntp allow-client address 'fe80::/10'
+set service ntp allow-client address 'fc00::/7'
+set service ntp server time1.vyos.net
+set service ntp server time2.vyos.net
+set service ntp server time3.vyos.net
+set system config-management commit-revisions '100'
+set system console device ttyS0 speed '115200'
+set system host-name 'HQ-Router'
+set system login operator-group default command-policy allow '*'
+set system login user vyos authentication encrypted-password '$6$rounds=656000$ssWojVe18WKRuQ2l$LUKNteL1AhhG7fOuayDm4SJFdKoxpQ05W5DSGl5Gd1qkhTGt4xR7e7TbttjyBqPDK2/QknBtagCGwtlBpvKtz1'
+set system login user vyos authentication plaintext-password ''
+set system option reboot-on-upgrade-failure '5'
+set system syslog local facility all level 'info'
+set system syslog local facility local7 level 'debug'
+vyos@HQ-Router:~$

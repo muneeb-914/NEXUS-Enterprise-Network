@@ -1,0 +1,10 @@
+﻿*.qcow2
+*.vmdk
+*.vdi
+*.iso
+*.ova
+*.img
+*.zip
+*.log
+__pycache__/
+.DS_Store
